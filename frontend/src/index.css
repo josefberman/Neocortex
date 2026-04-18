@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(34, 211, 238, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(34, 211, 238, 0.05), transparent 60%),
+    #05070b;
+  color: #e2e8f0;
+  font-family: "IBM Plex Sans", Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-white/5 bg-base-900/60 backdrop-blur-sm;
+  }
+  .panel-pad {
+    @apply p-5;
+  }
+  .panel-title {
+    @apply text-xs uppercase tracking-[0.18em] text-ink-muted font-medium;
+  }
+  .hairline {
+    @apply border-white/5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition
+      border border-white/10 bg-base-800 hover:bg-base-700 text-ink;
+  }
+  .btn-accent {
+    @apply btn border-accent/40 bg-accent/10 text-accent hover:bg-accent/20;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/10 bg-base-800/80 px-2 py-0.5 text-[11px] uppercase tracking-wider text-ink-muted;
+  }
+  .glow-border {
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 0 40px -10px rgba(34, 211, 238, 0.25);
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Markdown tweaks */
+.prose-neo {
+  @apply text-sm text-ink leading-relaxed;
+}
+.prose-neo strong {
+  @apply text-white;
+}
+.prose-neo h1,
+.prose-neo h2,
+.prose-neo h3 {
+  @apply text-ink uppercase tracking-wider text-[11px] mt-3 mb-1 font-semibold;
+}
+.prose-neo ul {
+  @apply list-disc pl-5 space-y-1;
+}
+.prose-neo a {
+  @apply text-accent underline-offset-2 hover:underline;
+}
+.prose-neo code {
+  @apply font-mono text-accent text-[12px] bg-base-800/70 rounded px-1 py-[1px];
+}

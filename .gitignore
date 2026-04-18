@@ -1,1 +1,11 @@
-/.env.local.example
+node_modules
+dist
+__pycache__
+*.pyc
+.venv
+.env
+.env.local
+.DS_Store
+*.sqlite
+frontend/dist
+backend/.venv

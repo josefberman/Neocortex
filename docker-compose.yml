@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: neocortex_db
+    environment:
+      POSTGRES_USER: neocortex
+      POSTGRES_PASSWORD: neocortex
+      POSTGRES_DB: neocortex
+    ports:
+      - "5433:5432"
+    volumes:
+      - neocortex_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neocortex"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  neocortex_pg:
